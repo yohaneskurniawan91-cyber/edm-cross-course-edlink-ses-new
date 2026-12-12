@@ -1,0 +1,42 @@
+================================================================================
+EDM CROSS-COURSE LOCO-CV & FEATURE DOMAIN ABLATION RUN LOG
+================================================================================
+Timestamp Start (WITA): 2026-12-12T22:02:42.475142+08:00
+Timestamp End   (WITA): 2026-12-12T22:05:00.618141+08:00
+Duration (sec)        : 138.143s
+Exit Code             : 0
+Python Version        : 3.10.16 (Linux-4.19.0-gvisor-x86_64-with-glibc2.36)
+Dataset Path          : data/dataset_empiris_edm_pgsd_25sks_10kelas_ses.csv (SHA-256: 9cdfd09d2b41f0ec2b687c5ad31d197817e3203056da5458575ad15dd316d712)
+Pipeline Script Path  : src/pipeline_analisis_edm.py (SHA-256: fc158205168e8b0917715ce40ae265fd133b6496989eba9569d4cd121706ee96)
+Random Seed           : 42
+
+--- STDOUT ---
+========================================================================
+RUNNING CROSS-COURSE MULTI-SOURCE LEARNING ANALYTICS PIPELINE
+========================================================================
+[1/5] Loaded dataset: N = 435 unique students across 10 classes.
+[2/5] Descriptive summary (Table 1) saved.
+[GroupKFold 10-Class Wilcoxon GB vs RF Accuracy] W = 0.00, p = 0.0412
+[3/5] Hierarchical CV (Stratified 5-Fold & GroupKFold 10-Class) completed.
+[4/5] Leave-One-Course-Out CV (LOCO-CV), baselines, and ablations completed.
+[5/5] Out-of-fold XAI analyses and 300-DPI figures saved to results/.
+========================================================================
+
+--- STDERR ---
+OpenBLAS WARNING - could not determine the L2 cache size on this system, assuming 256k
+OpenBLAS WARNING - could not determine the L2 cache size on this system, assuming 256k
+
+--- TABLE 3: LOCO-CV MACRO SUMMARY (3 COURSES) ---
+                              Scenario  Accuracy     F1  AUC_ROC  PR_AUC    RMSE      R2
+              Baseline_1_Majority_Mean   65.6933 0.0000   0.5000  0.3431 13.1800 -0.0679
+        Baseline_2_MidExam_Only_Linear   81.3600 0.7042   0.9509  0.9141  7.6933  0.6298
+    Baseline_3a_Behavioral_Only_Linear   75.5200 0.5979   0.8745  0.7601  7.9933  0.5970
+        Baseline_3b_Behavioral_Only_GB   74.2733 0.6071   0.8471  0.7228  8.3967  0.5562
+       Ablation_1_Clicks_Login_Only_GB   76.2300 0.6392   0.8555  0.7410  8.7433  0.5270
+  Ablation_2_Timestamp_SES_NoGrades_GB   71.7800 0.5605   0.8238  0.6621  8.8867  0.5037
+       Full_MultiSource_Logistic_Ridge   85.2300 0.7740   0.9921  0.9829  5.2400  0.8242
+        Full_MultiSource_Random_Forest   84.6867 0.7616   0.9785  0.9595  5.8733  0.7818
+    Full_MultiSource_Gradient_Boosting   84.5733 0.7655   0.9766  0.9592  5.7700  0.7913
+Full_MultiSource_GB_Bayes_Recalibrated   87.2600 0.8069   0.9766  0.9592  5.7700  0.7913
+
+================================================================================
